@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Ujang Nuryaman</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fc;
+    color: #263449;
+}
+
+:root {
+    --navy: #101d35;
+    --blue: #2878e8;
+    --light: #eaf2ff;
+}
+
+/* NAVBAR */
+nav {
+    background: var(--navy);
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav h2 {
+    font-size: 22px;
+}
+
+nav h2 span {
+    color: #5ca3ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+/* HERO */
+.hero {
+    min-height: 420px;
+    background: linear-gradient(120deg, #101d35, #174c91, #2878e8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero .label {
+    background: #ffffff22;
+    border: 1px solid #ffffff44;
+    padding: 8px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #8fc4ff;
+}
+
+.hero p {
+    color: #e1edff;
+    font-size: 16px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: white;
+    color: #174c91;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* GENERAL */
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 28px;
+}
+
+.section-title p {
+    color: #75849a;
+    margin-top: 5px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px #152b4a10;
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    color: var(--blue);
+    margin-bottom: 18px;
+}
+
+/* BIODATA */
+.bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.bio-item {
+    background: #f3f7fd;
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.bio-item small {
+    color: #718096;
+    display: block;
+}
+
+.bio-item strong {
+    color: #182b48;
+}
+
+/* EDUCATION */
+.timeline {
+    border-left: 3px solid var(--blue);
+    margin-left: 10px;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    background: #f3f7fd;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: var(--blue);
+    border: 3px solid white;
+    border-radius: 50%;
+    position: absolute;
+    left: -35px;
+    top: 22px;
+}
+
+.timeline-item h3 {
+    color: #1768ce;
+    margin-bottom: 5px;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 7px 20px #152b4a12;
+    transition: 0.3s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-7px);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-content {
+    padding: 20px;
+}
+
+.gallery-content h3 {
+    color: #1768ce;
+    margin-bottom: 8px;
+}
+
+.gallery-content p {
+    color: #66758a;
+    font-size: 14px;
+}
+
+/* EXPERIENCE */
+.experience {
+    background: linear-gradient(120deg, #142d50, #2878e8);
+    color: white;
+}
+
+.experience h2 {
+    color: white;
+}
+
+.experience p {
+    color: #e1edff;
+    line-height: 1.9;
+}
+
+/* ABOUT */
+.about {
+    text-align: center;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #64748b;
+}
+
+/* FOOTER */
+footer {
+    background: #101d35;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    color: #b9c9df;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 700px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>UJANG<span>.</span></h2>
+    <div>
+        <a href="#biodata">Profil</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#impian">Impian</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="label">PORTOFOLIO PRIBADI | XII TKJ</div>
+
+        <h1>Halo, Saya <span>Ujang Nuryaman</span></h1>
+
+        <p>
+            Selamat datang di website biodata pribadi saya.
+            Di sini saya ingin berbagi tentang identitas,
+            pendidikan, hobi, pengalaman, dan impian saya.
+        </p>
+
+        <a href="#biodata" class="hero-btn">Lihat Biodata Saya ↓</a>
+    </div>
+</section>
+
+<!-- BIODATA -->
+<section class="container" id="biodata">
+
+    <div class="section-title">
+        <h2>Profil Pribadi</h2>
+        <p>Mengenal lebih dekat tentang diri saya</p>
+    </div>
+
+    <div class="card">
+        <h2>👤 Identitas Diri</h2>
+
+        <div class="bio-grid">
+
+            <div class="bio-item">
+                <small>Nama Lengkap</small>
+                <strong>Ujang Nuryaman</strong>
+            </div>
+
+            <div class="bio-item">
+                <small>Kelas</small>
+                <strong>XII TKJ</strong>
+            </div>
+
+            <div class="bio-item">
+                <small>Tempat, Tanggal Lahir</small>
+                <strong>Sukabumi, 30 September 2009</strong>
+            </div>
+
+            <div class="bio-item">
+                <small>Alamat</small>
+                <strong>Desa Kertajaya, Kecamatan Simpenan</strong>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section class="container" id="pendidikan">
+
+    <div class="section-title">
+        <h2>Riwayat Pendidikan</h2>
+        <p>Perjalanan pendidikan dari SD sampai SMK</p>
+    </div>
+
+    <div class="card">
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <h3>01. Sekolah Dasar (SD)</h3>
+                <strong>SDN 2 TIPAR</strong>
+                <p>
+                    Di sini saya mulai mengenal pendidikan,
+                    belajar membaca, menulis, berhitung,
+                    dan mendapatkan banyak teman.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>02. Sekolah Menengah Pertama (SMP)</h3>
+                <strong>INSAN CENDEKIA AR-RASYID</strong>
+                <p>
+                    Pada masa SMP saya mendapatkan banyak
+                    ilmu, pengalaman, serta kenangan
+                    bersama teman-teman.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>03. Sekolah Menengah Kejuruan (SMK)</h3>
+                <strong>SMK BINA ANAK BANGSA</strong>
+                <p>
+                    Jurusan Teknik Komputer dan Jaringan (TKJ).
+                    Saya belajar tentang komputer, jaringan,
+                    dan teknologi informasi.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOBI -->
+<section class="container">
+
+    <div class="section-title">
+        <h2>Hobi Saya</h2>
+        <p>Kegiatan yang saya sukai</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-card">
+            <img src="https://loremflickr.com/800/600/fishing,angler"
+                 alt="Orang sedang memancing">
+
+            <div class="gallery-content">
+                <h3>🎣 Memancing</h3>
+                <p>
+                    Saya suka memancing karena bisa
+                    menikmati alam, melatih kesabaran,
+                    dan mendapatkan pengalaman baru.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CITA-CITA DAN KERJA IMPIAN -->
+<section class="container" id="impian">
+
+    <div class="section-title">
+        <h2>Cita-cita dan Pekerjaan Impian</h2>
+        <p>Harapan dan tujuan untuk masa depan</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-card">
+            <img src="https://loremflickr.com/800/600/police,officer"
+                 alt="Polisi">
+
+            <div class="gallery-content">
+                <h3>👮 Menjadi Polisi</h3>
+                <p>
+                    Cita-cita saya adalah menjadi polisi
+                    yang disiplin, bertanggung jawab,
+                    dan dapat membantu masyarakat.
+                </p>
+            </div>
+        </div>
+
+        <div class="gallery-card">
+            <img src="https://loremflickr.com/800/600/bank,building"
+                 alt="Gedung bank">
+
+            <div class="gallery-content">
+                <h3>🏦 Bekerja di Bank</h3>
+                <p>
+                    Pekerjaan impian saya adalah bekerja
+                    di bank, mendapatkan pengalaman kerja,
+                    dan memiliki masa depan yang sukses.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PENGALAMAN -->
+<section class="container">
+
+    <div class="card experience">
+        <h2>⭐ Pengalaman Berkesan</h2>
+
+        <p>
+            Salah satu pengalaman paling berkesan bagi saya
+            adalah melaksanakan Praktik Kerja Lapangan (PKL)
+            dalam program sekolah. Dari kegiatan tersebut
+            saya mendapatkan pengalaman baru, belajar
+            mengenal dunia kerja, serta menambah pengetahuan
+            dan keterampilan.
+        </p>
+    </div>
+
+</section>
+
+<!-- TENTANG SAYA -->
+<section class="container">
+
+    <div class="card about">
+        <h2>💬 Tentang Saya</h2>
+
+        <p>
+            Saya adalah siswa kelas XII TKJ di SMK BINA
+            ANAK BANGSA. Saya memiliki hobi memancing
+            dan senang mendapatkan pengalaman baru.
+            Saya ingin terus belajar, meningkatkan
+            kemampuan, menjadi pribadi yang lebih baik,
+            dan meraih impian untuk masa depan.
+        </p>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>UJANG NURYAMAN</h2>
+    <p>Terus Belajar, Berusaha, dan Raih Kesuksesan.</p>
+    <p>© 2026 | Website Biodata Pribadi</p>
+</footer>
+
+</body>
+</html>
